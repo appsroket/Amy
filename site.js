@@ -1,31 +1,53 @@
+const photos = document.querySelectorAll('.photos img')
+let index = 0
+document.querySelectorAll('.controls button').forEach((button, direction) => {
+  button.onclick = () => {
+    photos[index].classList.remove('active')
+    index = (index + (direction ? 1 : -1) + photos.length) % photos.length
+    photos[index].classList.add('active')
+    document.querySelector('output').value = '0' + (index + 1)
+    document.querySelector('progress').value = index + 1
+  }
+})
+
 const dialog = document.querySelector('dialog')
-const copyButton = document.querySelector('#copy')
-document.querySelector('#contact').onclick = () => {
-  copyButton.textContent = 'Copy profile link'
-  dialog.showModal()
+const message = document.querySelector('textarea')
+const copy = document.querySelector('#copy')
+const topics = {
+  buying: 'I’m looking to buy a home. Could we discuss my search and budget?',
+  selling: 'I’m thinking of selling my home. Could we discuss pricing and timing?',
+  listings: 'Could you share your current listings?'
 }
+document.querySelectorAll('nav button, main button').forEach(button => {
+  button.onclick = () => {
+    const {topic, home, price} = button.dataset
+    message.value = 'Hi Amy, ' + (home
+      ? 'I liked the example “' + home + '” on your website. Are any similar homes available around ' + price + '?'
+      : topics[topic] || 'could we talk about my real estate plans?')
+    copy.textContent = 'Copy message'
+    dialog.showModal()
+  }
+})
 document.querySelector('#close').onclick = () => dialog.close()
-copyButton.onclick = async () => {
-  const url = dialog.querySelector('a').href
+message.oninput = () => copy.textContent = 'Copy message'
+copy.onclick = async () => {
   try {
-    await navigator.clipboard.writeText(url)
-    copyButton.textContent = 'Link copied ✓'
+    await navigator.clipboard.writeText(message.value)
+    copy.textContent = 'Copied ✓'
   } catch {
-    window.prompt('Copy this LinkedIn link', url)
+    message.select()
+    copy.textContent = 'Select Copy on your device'
   }
 }
 
-const artwork = document.querySelector('img')
-const descriptions = [artwork.alt, 'A twisting three-lobed rose ribbon', 'A rippling crimson ribbon with four folds']
-let current = 0
-document.querySelectorAll('section button').forEach((button, index) => {
-  button.onclick = () => {
-    current = (current + (index ? 1 : 2)) % 3
-    artwork.src = 'form' + current + '.webp'
-    artwork.alt = descriptions[current]
-    document.querySelector('#caption').textContent = '0' + (current + 1) + '  /  03'
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      artwork.animate([{opacity: .45, transform: 'scale(.95)'}, {}], {duration: 400})
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.animate([{opacity:0, transform:'translateY(32px)'}, {opacity:1, transform:'none'}], {duration:800, easing:'ease-out'})
+      observer.unobserve(entry.target)
     }
-  }
-})
+  })
+  document.querySelectorAll('article, h2').forEach(element => observer.observe(element))
+  requestAnimationFrame(() => photos[0].animate([{transform:'scale(1)'},{transform:'scale(1.08)'}], 14000))
+}
