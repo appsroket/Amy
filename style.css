@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+:root{color:#411326;background:#fcf5ef;font:16px Arial,sans-serif}
+body{margin:0;min-height:100svh;padding:0 6%;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 78% 59%,#f6ced3,transparent 57%)}
+header,footer,section,button,a{display:flex;align-items:center}
+header,footer{justify-content:space-between;height:clamp(84px,13vh,144px)}
+header{border-bottom:1px solid #57152830}
+.monogram{font:44px 'Times New Roman',serif;letter-spacing:-.17em}
+a,button{font:500 16px Arial;color:inherit;text-decoration:none;gap:10px}
+b{background:currentColor;background:#411326;color:white;border-radius:3px;padding:1px 3px;letter-spacing:-1px}
+main{display:grid;grid-template-columns:43% 57%;align-items:center}
+h1,h2{font:normal min(13.7vw,22vh) / .84 'Times New Roman',serif;letter-spacing:-.075em;margin:0 0 .29em -.04em}
+h1 i{letter-spacing:-.08em}
+em{color:#bd234e;font-style:normal}
+figure{margin:0;display:grid;place-items:center;position:relative}
+figure:before{content:"";position:absolute;bottom:-2%;width:67%;height:5%;background:#6a0a2f44;border-radius:100%;filter:blur(15px)}
+img{width:100%;height:69vh;object-fit:contain;position:relative}
+button{cursor:pointer;border:1px solid #41132670;background:none;border-radius:50px;justify-content:center;height:46px;width:46px;font-size:23px;transition:.25s}
+#contact,dialog a{background:#411326;color:white;width:auto;height:58px;padding:0 28px;font-size:16px;gap:32px;border-radius:40px}
+#contact span{font-size:24px}
+button:hover,#contact:hover,dialog a:hover{background:#aa1944;color:white}
+header a:hover{text-decoration:underline}
+section{gap:10px}
+#caption{margin-right:16px;font-size:14px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+dialog{background:#fcf5ef;color:inherit;border:none;border-radius:24px;padding:64px 36px 32px;max-width:94vw}
+dialog::backdrop{background:#320a2077;backdrop-filter:blur(6px)}
+h2{font-size:clamp(38px,7vw,70px);margin-bottom:32px}
+dialog a{justify-content:center}
+#copy{width:100%;margin-top:12px;font-size:15px}
+#close{position:absolute;right:10px;top:10px;border:none}
+@media(max-aspect-ratio: 4/5), (max-width:650px){
+header,footer{height:76px}
+main{display:flex;flex-direction:column;justify-content:center;gap:4svh;padding:4svh 0;text-align:center}
+h1{font-size:16vw;white-space:nowrap}
+br{display:none}
+h1 i{margin-left:.15em}
+#contact{margin:auto;height:48px}
+img{height:min(46svh,81vw)}
+small{font-size:11px}
+#caption{margin-right:2px;font-size:12px}
+section{gap:6px}
+}
+#caption{white-space:pre} #contact span{display:flex}
